@@ -30,11 +30,17 @@ function validate(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only white space");
   }
-  // The three named ingredients must all be present in the line.
-  for (const ingredient of ["意面", "黄油", "白味噌"]) {
+  // The three named ingredients must all be present in the line, each
+  // with its exact gram weight — precision is what separates a cookable
+  // recipe from a shopping list.
+  for (const ingredient of ["200克意面", "60克黄油", "20克白味噌"]) {
     if (!text.includes(ingredient)) {
-      throw new Error(`entry is missing ingredient: ${ingredient}`);
+      throw new Error(`entry is missing weighed ingredient: ${ingredient}`);
     }
+  }
+  // The elevating trick must be named: the staged emulsion.
+  if (!text.includes("乳化")) {
+    throw new Error("entry is missing the elevating trick: emulsion");
   }
 }
 
